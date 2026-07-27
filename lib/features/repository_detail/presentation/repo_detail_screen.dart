@@ -69,7 +69,7 @@ class RepoDetailScreen extends ConsumerWidget {
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, stack) => Center(child: Text('Failed to load README')),
+              error: (err, stack) => const Center(child: Text('Failed to load README')),
             ),
             // Issues Tab
             IssuesTab(owner: owner, repo: repoName),

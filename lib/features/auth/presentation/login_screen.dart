@@ -54,28 +54,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           Positioned(
             top: -100,
             left: -100,
-            child: Container(
-              width: 300,
-              height: 300,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: primaryColor.withOpacity(0.15),
-              ),
-            ).animate(onPlay: (controller) => controller.repeat(reverse: true))
-             .scaleXY(begin: 0.8, end: 1.2, duration: 4.seconds, curve: Curves.easeInOut),
+            child: Semantics(
+              excludeSemantics: true,
+              child: Container(
+                width: 300,
+                height: 300,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: primaryColor.withOpacity(0.15),
+                ),
+              ).animate(onPlay: (controller) => controller.repeat(reverse: true))
+               .scaleXY(begin: 0.8, end: 1.2, duration: 4.seconds, curve: Curves.easeInOut),
+            ),
           ),
           Positioned(
             bottom: -50,
             right: -50,
-            child: Container(
-              width: 250,
-              height: 250,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.purple.withOpacity(0.15),
-              ),
-            ).animate(onPlay: (controller) => controller.repeat(reverse: true))
-             .scaleXY(begin: 1.2, end: 0.8, duration: 5.seconds, curve: Curves.easeInOut),
+            child: Semantics(
+              excludeSemantics: true,
+              child: Container(
+                width: 250,
+                height: 250,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.purple.withOpacity(0.15),
+                ),
+              ).animate(onPlay: (controller) => controller.repeat(reverse: true))
+               .scaleXY(begin: 1.2, end: 0.8, duration: 5.seconds, curve: Curves.easeInOut),
+            ),
           ),
           // Main Content
           Center(
