@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Premium Deep Dark Palette
-  static const Color _ghBackground = Color(0xFF000000); // True Black
-  static const Color _ghSurface = Color(0xFF141414); // Very deep gray
-  static const Color _ghBorder = Color(0xFF262626); // Subtle border
-  static const Color _ghPrimary = Color(0xFF3A86FF); // Vibrant Blue
-  static const Color _ghTextPrimary = Color(0xFFF9FAFB); // Off-white
-  static const Color _ghTextSecondary = Color(0xFFA1A1AA); // Zinc-400
+  // Nord Theme Palette
+  static const Color _ghBackground = Color(0xFF2E3440); // Nord0
+  static const Color _ghSurface = Color(0xFF3B4252); // Nord1
+  static const Color _ghBorder = Color(0xFF4C566A); // Nord3
+  static const Color _ghPrimary = Color(0xFF88C0D0); // Nord8 (Frost Cyan)
+  static const Color _ghTextPrimary = Color(0xFFECEFF4); // Nord6 (Snow Storm)
+  static const Color _ghTextSecondary = Color(0xFFD8DEE9); // Nord4 (Snow Storm)
 
   static ThemeData get lightTheme {
     return ThemeData(
