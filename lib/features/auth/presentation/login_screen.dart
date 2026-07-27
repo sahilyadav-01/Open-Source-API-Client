@@ -77,7 +77,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 height: 250,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.purple.withOpacity(0.15),
+                  color: const Color(0xFFB48EAD).withOpacity(0.15),
                 ),
               ).animate(onPlay: (controller) => controller.repeat(reverse: true))
                .scaleXY(begin: 1.2, end: 0.8, duration: 5.seconds, curve: Curves.easeInOut),
