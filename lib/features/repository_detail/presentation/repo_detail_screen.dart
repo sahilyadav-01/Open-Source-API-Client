@@ -77,6 +77,16 @@ class RepoDetailScreen extends ConsumerWidget {
             PullRequestsTab(owner: owner, repo: repoName),
           ],
         ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () {
+            ref.read(repoStarControllerProvider(owner, repoName).notifier).starRepo();
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Repo queued for starring! It will sync when online.')),
+            );
+          },
+          icon: const Icon(LucideIcons.star),
+          label: const Text('Star Repo'),
+        ),
       ),
     );
   }

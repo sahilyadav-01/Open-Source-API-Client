@@ -25,7 +25,7 @@ final flutterSecureStorageProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef FlutterSecureStorageRef = AutoDisposeProviderRef<FlutterSecureStorage>;
-String _$apiClientHash() => r'7f477b8ad2ab7daba9dfeeb494c6bd7d9957b7fa';
+String _$apiClientHash() => r'cb6bb4154d725014b69bea445509d72d06f14970';
 
 /// See also [apiClient].
 @ProviderFor(apiClient)
@@ -76,5 +76,24 @@ final cacheManagerProvider = AutoDisposeProvider<CacheManager>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef CacheManagerRef = AutoDisposeProviderRef<CacheManager>;
+String _$offlineSyncServiceHash() =>
+    r'85b23e54c059d31a8aea07e5ea3df3d242ff1d4f';
+
+/// See also [offlineSyncService].
+@ProviderFor(offlineSyncService)
+final offlineSyncServiceProvider =
+    AutoDisposeProvider<OfflineSyncService>.internal(
+      offlineSyncService,
+      name: r'offlineSyncServiceProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$offlineSyncServiceHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef OfflineSyncServiceRef = AutoDisposeProviderRef<OfflineSyncService>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

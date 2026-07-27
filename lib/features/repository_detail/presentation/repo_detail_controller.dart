@@ -17,3 +17,17 @@ class RepoReadmeController extends _$RepoReadmeController {
     return ref.read(repoDetailRepositoryProvider).fetchReadme(owner, repoName);
   }
 }
+
+@riverpod
+class RepoStarController extends _$RepoStarController {
+  @override
+  FutureOr<void> build(String owner, String repoName) {}
+
+  Future<void> starRepo() async {
+    final offlineSync = ref.read(offlineSyncServiceProvider);
+    await offlineSync.enqueueAction('STAR_REPO', {'owner': owner, 'repo': repoName});
+    
+    // Attempt immediate sync
+    offlineSync.processQueue();
+  }
+}

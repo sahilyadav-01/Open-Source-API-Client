@@ -11,11 +11,25 @@ class SearchScreen extends ConsumerStatefulWidget {
 
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
+  String? _selectedLanguage;
 
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _triggerSearch() {
+    final baseQuery = _searchController.text.trim();
+    if (baseQuery.isEmpty) {
+      ref.read(searchQueryControllerProvider.notifier).clearSearch();
+      return;
+    }
+    var fullQuery = baseQuery;
+    if (_selectedLanguage != null) {
+      fullQuery += ' language:$_selectedLanguage';
+    }
+    ref.read(searchQueryControllerProvider.notifier).search(fullQuery);
   }
 
   @override
@@ -45,8 +59,37 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ),
           onChanged: (val) {
             setState(() {});
-            ref.read(searchQueryControllerProvider.notifier).search(val);
+            _triggerSearch();
           },
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(60),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                const Icon(Icons.filter_list, size: 20, color: Colors.grey),
+                const SizedBox(width: 12),
+                ...['Dart', 'Python', 'JavaScript', 'Java', 'Rust'].map((lang) {
+                  final isSelected = _selectedLanguage == lang;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ChoiceChip(
+                      label: Text(lang),
+                      selected: isSelected,
+                      onSelected: (selected) {
+                        setState(() {
+                          _selectedLanguage = selected ? lang : null;
+                        });
+                        _triggerSearch();
+                      },
+                    ),
+                  );
+                }).toList(),
+              ],
+            ),
+          ),
         ),
       ),
       body: isQueryEmpty
@@ -89,8 +132,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     title: Text(search.query ?? ''),
                     onTap: () {
                       _searchController.text = search.query ?? '';
-                      setState(() {});
-                      ref.read(searchQueryControllerProvider.notifier).search(search.query ?? '');
+                      setState(() {
+                        // Reset language filter on history tap
+                        _selectedLanguage = null; 
+                      });
+                      _triggerSearch();
                     },
                   );
                 },

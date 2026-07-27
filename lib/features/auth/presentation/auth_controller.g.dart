@@ -23,12 +23,12 @@ final authRepositoryProvider = AutoDisposeProvider<AuthRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthRepositoryRef = AutoDisposeProviderRef<AuthRepository>;
-String _$authControllerHash() => r'315df24b5159210c6f45938ea34f74c12501aa27';
+String _$authControllerHash() => r'91860cd2986276258041c9416d4ffcf88ed0b43a';
 
 /// See also [AuthController].
 @ProviderFor(AuthController)
 final authControllerProvider =
-    AutoDisposeNotifierProvider<AuthController, AsyncValue<String?>>.internal(
+    NotifierProvider<AuthController, AsyncValue<String?>>.internal(
       AuthController.new,
       name: r'authControllerProvider',
       debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -38,6 +38,6 @@ final authControllerProvider =
       allTransitiveDependencies: null,
     );
 
-typedef _$AuthController = AutoDisposeNotifier<AsyncValue<String?>>;
+typedef _$AuthController = Notifier<AsyncValue<String?>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -198,5 +198,155 @@ class _RepoReadmeControllerProviderElement
   String get repoName => (origin as RepoReadmeControllerProvider).repoName;
 }
 
+String _$repoStarControllerHash() =>
+    r'0d4bba8cb6d9af465a22e0f7353b22723e1be60c';
+
+abstract class _$RepoStarController
+    extends BuildlessAutoDisposeAsyncNotifier<void> {
+  late final String owner;
+  late final String repoName;
+
+  FutureOr<void> build(String owner, String repoName);
+}
+
+/// See also [RepoStarController].
+@ProviderFor(RepoStarController)
+const repoStarControllerProvider = RepoStarControllerFamily();
+
+/// See also [RepoStarController].
+class RepoStarControllerFamily extends Family<AsyncValue<void>> {
+  /// See also [RepoStarController].
+  const RepoStarControllerFamily();
+
+  /// See also [RepoStarController].
+  RepoStarControllerProvider call(String owner, String repoName) {
+    return RepoStarControllerProvider(owner, repoName);
+  }
+
+  @override
+  RepoStarControllerProvider getProviderOverride(
+    covariant RepoStarControllerProvider provider,
+  ) {
+    return call(provider.owner, provider.repoName);
+  }
+
+  static const Iterable<ProviderOrFamily>? _dependencies = null;
+
+  @override
+  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
+
+  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
+
+  @override
+  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
+      _allTransitiveDependencies;
+
+  @override
+  String? get name => r'repoStarControllerProvider';
+}
+
+/// See also [RepoStarController].
+class RepoStarControllerProvider
+    extends AutoDisposeAsyncNotifierProviderImpl<RepoStarController, void> {
+  /// See also [RepoStarController].
+  RepoStarControllerProvider(String owner, String repoName)
+    : this._internal(
+        () => RepoStarController()
+          ..owner = owner
+          ..repoName = repoName,
+        from: repoStarControllerProvider,
+        name: r'repoStarControllerProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$repoStarControllerHash,
+        dependencies: RepoStarControllerFamily._dependencies,
+        allTransitiveDependencies:
+            RepoStarControllerFamily._allTransitiveDependencies,
+        owner: owner,
+        repoName: repoName,
+      );
+
+  RepoStarControllerProvider._internal(
+    super._createNotifier, {
+    required super.name,
+    required super.dependencies,
+    required super.allTransitiveDependencies,
+    required super.debugGetCreateSourceHash,
+    required super.from,
+    required this.owner,
+    required this.repoName,
+  }) : super.internal();
+
+  final String owner;
+  final String repoName;
+
+  @override
+  FutureOr<void> runNotifierBuild(covariant RepoStarController notifier) {
+    return notifier.build(owner, repoName);
+  }
+
+  @override
+  Override overrideWith(RepoStarController Function() create) {
+    return ProviderOverride(
+      origin: this,
+      override: RepoStarControllerProvider._internal(
+        () => create()
+          ..owner = owner
+          ..repoName = repoName,
+        from: from,
+        name: null,
+        dependencies: null,
+        allTransitiveDependencies: null,
+        debugGetCreateSourceHash: null,
+        owner: owner,
+        repoName: repoName,
+      ),
+    );
+  }
+
+  @override
+  AutoDisposeAsyncNotifierProviderElement<RepoStarController, void>
+  createElement() {
+    return _RepoStarControllerProviderElement(this);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is RepoStarControllerProvider &&
+        other.owner == owner &&
+        other.repoName == repoName;
+  }
+
+  @override
+  int get hashCode {
+    var hash = _SystemHash.combine(0, runtimeType.hashCode);
+    hash = _SystemHash.combine(hash, owner.hashCode);
+    hash = _SystemHash.combine(hash, repoName.hashCode);
+
+    return _SystemHash.finish(hash);
+  }
+}
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+mixin RepoStarControllerRef on AutoDisposeAsyncNotifierProviderRef<void> {
+  /// The parameter `owner` of this provider.
+  String get owner;
+
+  /// The parameter `repoName` of this provider.
+  String get repoName;
+}
+
+class _RepoStarControllerProviderElement
+    extends AutoDisposeAsyncNotifierProviderElement<RepoStarController, void>
+    with RepoStarControllerRef {
+  _RepoStarControllerProviderElement(super.provider);
+
+  @override
+  String get owner => (origin as RepoStarControllerProvider).owner;
+  @override
+  String get repoName => (origin as RepoStarControllerProvider).repoName;
+}
+
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

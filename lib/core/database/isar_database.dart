@@ -8,6 +8,7 @@ import 'entities/starred_repo_entity.dart';
 import 'entities/follower_entity.dart';
 import 'entities/following_entity.dart';
 import 'entities/cache_entity.dart';
+import 'entities/queued_action_entity.dart';
 
 class IsarDatabase {
   static final IsarDatabase _instance = IsarDatabase._internal();
@@ -27,6 +28,7 @@ class IsarDatabase {
       FollowerEntitySchema,
       FollowingEntitySchema,
       CacheEntitySchema,
+      QueuedActionEntitySchema,
     ], directory: dir.path);
   }
 

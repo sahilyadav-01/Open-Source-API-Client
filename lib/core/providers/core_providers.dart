@@ -13,6 +13,7 @@ import '../api/dio_api_client.dart';
 import '../cache/cache_manager.dart';
 import '../cache/isar_cache_manager.dart';
 import '../database/isar_database.dart';
+import '../services/offline_sync_service.dart';
 
 part 'core_providers.g.dart';
 
@@ -68,4 +69,11 @@ Isar isar(IsarRef ref) {
 CacheManager cacheManager(CacheManagerRef ref) {
   final isar = ref.watch(isarProvider);
   return IsarCacheManager(isar: isar);
+}
+
+@riverpod
+OfflineSyncService offlineSyncService(OfflineSyncServiceRef ref) {
+  final isar = ref.watch(isarProvider);
+  final apiClient = ref.watch(apiClientProvider);
+  return OfflineSyncService(isar, apiClient);
 }
