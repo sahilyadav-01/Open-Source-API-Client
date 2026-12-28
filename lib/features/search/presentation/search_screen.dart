@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/database/entities/search_history_entity.dart';
 import '../../repositories/domain/github_repo.dart';
 import 'search_controller.dart';
@@ -166,6 +167,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               leading: const Icon(Icons.source),
               title: Text(repo.name),
               subtitle: Text(repo.owner.login),
+              onTap: () {
+                context.push('/repo_detail', extra: {
+                  'owner': repo.owner.login,
+                  'repoName': repo.name,
+                });
+              },
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [

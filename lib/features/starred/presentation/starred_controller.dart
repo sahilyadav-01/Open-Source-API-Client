@@ -17,8 +17,11 @@ StarredRepository starredRepository(StarredRepositoryRef ref) {
 class StarredController extends _$StarredController {
   @override
   Stream<List<GithubRepo>> build() {
-    final username = ref.watch(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
-    
+    final username = ref.watch(authControllerProvider).valueOrNull;
+    if (username == null || username.isEmpty) {
+      return Stream.value(const []);
+    }
+
     // Background sync
     ref.read(starredRepositoryProvider).syncStarredRepos(username).catchError((_) {});
 
@@ -26,7 +29,8 @@ class StarredController extends _$StarredController {
   }
 
   Future<void> loadMore(int page) async {
-    final username = ref.watch(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
+    final username = ref.read(authControllerProvider).valueOrNull;
+    if (username == null || username.isEmpty) return;
     try {
       await ref.read(starredRepositoryProvider).syncStarredRepos(username, page: page);
     } catch (e) {
@@ -35,7 +39,8 @@ class StarredController extends _$StarredController {
   }
 
   Future<void> refresh() async {
-    final username = ref.watch(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
+    final username = ref.read(authControllerProvider).valueOrNull;
+    if (username == null || username.isEmpty) return;
     try {
       await ref.read(starredRepositoryProvider).syncStarredRepos(username, page: 1);
     } catch (e) {

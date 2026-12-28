@@ -17,8 +17,11 @@ FollowingRepository followingRepository(FollowingRepositoryRef ref) {
 class FollowingController extends _$FollowingController {
   @override
   Stream<List<GithubUser>> build() {
-    final username = ref.watch(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
-    
+    final username = ref.watch(authControllerProvider).valueOrNull;
+    if (username == null || username.isEmpty) {
+      return Stream.value(const []);
+    }
+
     // Background sync
     ref.read(followingRepositoryProvider).syncFollowing(username).catchError((_) {});
 
@@ -26,7 +29,8 @@ class FollowingController extends _$FollowingController {
   }
 
   Future<void> loadMore(int page) async {
-    final username = ref.read(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
+    final username = ref.read(authControllerProvider).valueOrNull;
+    if (username == null || username.isEmpty) return;
     try {
       await ref.read(followingRepositoryProvider).syncFollowing(username, page: page);
     } catch (e) {
@@ -35,7 +39,8 @@ class FollowingController extends _$FollowingController {
   }
 
   Future<void> refresh() async {
-    final username = ref.read(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
+    final username = ref.read(authControllerProvider).valueOrNull;
+    if (username == null || username.isEmpty) return;
     try {
       await ref.read(followingRepositoryProvider).syncFollowing(username, page: 1);
     } catch (e) {
