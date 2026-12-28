@@ -17,6 +17,7 @@ class ReposScreen extends ConsumerStatefulWidget {
 class _ReposScreenState extends ConsumerState<ReposScreen> {
   final ScrollController _scrollController = ScrollController();
   int _page = 1;
+  bool _isLoadingMore = false;
 
   @override
   void initState() {
@@ -30,14 +31,19 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
     super.dispose();
   }
 
-  void _onScroll() {
+  Future<void> _onScroll() async {
+    if (_isLoadingMore) return;
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
-      // Trigger load more
+      _isLoadingMore = true;
       _page++;
-      ref
-          .read(reposControllerProvider(widget.username).notifier)
-          .loadMore(widget.username, _page);
+      try {
+        await ref
+            .read(reposControllerProvider(widget.username).notifier)
+            .loadMore(widget.username, _page);
+      } finally {
+        _isLoadingMore = false;
+      }
     }
   }
 
@@ -53,7 +59,10 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
             return const Center(child: Text('No repositories found.'));
           }
           return RefreshIndicator(
-            onRefresh: () => ref.read(reposControllerProvider(widget.username).notifier).refresh(),
+            onRefresh: () async {
+              _page = 1;
+              await ref.read(reposControllerProvider(widget.username).notifier).refresh();
+            },
             child: ListView.separated(
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),

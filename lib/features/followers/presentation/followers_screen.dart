@@ -12,6 +12,7 @@ class FollowersScreen extends ConsumerStatefulWidget {
 class _FollowersScreenState extends ConsumerState<FollowersScreen> {
   final ScrollController _scrollController = ScrollController();
   int _page = 1;
+  bool _isLoadingMore = false;
 
   @override
   void initState() {
@@ -25,11 +26,17 @@ class _FollowersScreenState extends ConsumerState<FollowersScreen> {
     super.dispose();
   }
 
-  void _onScroll() {
+  Future<void> _onScroll() async {
+    if (_isLoadingMore) return;
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
+      _isLoadingMore = true;
       _page++;
-      ref.read(followersControllerProvider.notifier).loadMore(_page);
+      try {
+        await ref.read(followersControllerProvider.notifier).loadMore(_page);
+      } finally {
+        _isLoadingMore = false;
+      }
     }
   }
 

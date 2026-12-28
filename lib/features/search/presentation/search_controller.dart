@@ -49,6 +49,7 @@ class SearchQueryController extends _$SearchQueryController {
 
   @override
   AsyncValue<List<GithubRepo>> build() {
+    ref.onDispose(() => _debounceTimer?.cancel());
     return const AsyncValue.data([]);
   }
 
