@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:isar_community/isar.dart';
 import '../database/entities/queued_action_entity.dart';
 import '../api/api_client.dart';
+import '../logger/app_logger.dart';
 
 class OfflineSyncService {
   final Isar _isar;
@@ -26,20 +27,20 @@ class OfflineSyncService {
     for (final action in pendingActions) {
       bool success = false;
       try {
-        final payload = jsonDecode(action.payload);
+        final payload = jsonDecode(action.payload) as Map<String, dynamic>;
         if (action.actionType == 'STAR_REPO') {
-           final owner = payload['owner'];
-           final repo = payload['repo'];
-           await _apiClient.put('/user/starred/$owner/$repo');
-           success = true;
+          final owner = payload['owner'];
+          final repo = payload['repo'];
+          await _apiClient.put('/user/starred/$owner/$repo');
+          success = true;
         } else if (action.actionType == 'UNSTAR_REPO') {
-           final owner = payload['owner'];
-           final repo = payload['repo'];
-           await _apiClient.delete('/user/starred/$owner/$repo');
-           success = true;
+          final owner = payload['owner'];
+          final repo = payload['repo'];
+          await _apiClient.delete('/user/starred/$owner/$repo');
+          success = true;
         }
       } catch (e) {
-        print('OfflineSyncService: Error processing action ${action.id} - $e');
+        AppLogger.error('OfflineSyncService: Error processing action ${action.id} - $e');
         break; // Stop processing further actions if network fails
       }
 

@@ -61,7 +61,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 height: 300,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: primaryColor.withOpacity(0.15),
+                  color: primaryColor.withValues(alpha: 0.15),
                 ),
               ).animate(onPlay: (controller) => controller.repeat(reverse: true))
                .scaleXY(begin: 0.8, end: 1.2, duration: 4.seconds, curve: Curves.easeInOut),
@@ -77,7 +77,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 height: 250,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFB48EAD).withOpacity(0.15),
+                  color: const Color(0xFFB48EAD).withValues(alpha: 0.15),
                 ),
               ).animate(onPlay: (controller) => controller.repeat(reverse: true))
                .scaleXY(begin: 1.2, end: 0.8, duration: 5.seconds, curve: Curves.easeInOut),
@@ -121,10 +121,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(32.0),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface.withOpacity(0.5),
+                          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.08),
+                            color: Colors.white.withValues(alpha: 0.08),
                             width: 1,
                           ),
                         ),
@@ -135,7 +135,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               decoration: InputDecoration(
                                 labelText: 'Personal Access Token',
                                 prefixIcon: const Icon(LucideIcons.key),
-                                fillColor: Colors.black.withOpacity(0.2),
+                                fillColor: Colors.black.withValues(alpha: 0.2),
                               ),
                               obscureText: true,
                               enabled: !isLoading,

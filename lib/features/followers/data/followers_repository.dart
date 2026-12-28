@@ -33,12 +33,12 @@ class FollowersRepository {
   Future<void> syncFollowers(String username, {int page = 1}) async {
     try {
       final response = await _apiClient.get('/users/$username/followers', queryParameters: {'page': page, 'per_page': 30});
-      if (response != null) {
-        final List<dynamic> dataList = response;
-        final List<FollowerEntity> entities = dataList.map((data) {
+      if (response is List<dynamic>) {
+        final List<FollowerEntity> entities = response.map((item) {
+          final data = item as Map<String, dynamic>;
           return FollowerEntity()
-            ..username = data['login']
-            ..avatarUrl = data['avatar_url']
+            ..username = data['login'] as String
+            ..avatarUrl = data['avatar_url'] as String
             ..targetUsername = username;
         }).toList();
 

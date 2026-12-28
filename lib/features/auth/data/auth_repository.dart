@@ -36,8 +36,8 @@ class AuthRepository {
       // if it's not the one in .env
       await saveToken(token);
       final response = await _apiClient.get('/user');
-      if (response != null && response['login'] != null) {
-        await _secureStorage.write(key: 'github_username', value: response['login']);
+      if (response is Map<String, dynamic> && response['login'] is String) {
+        await _secureStorage.write(key: 'github_username', value: response['login'] as String);
         return true;
       }
       return false;

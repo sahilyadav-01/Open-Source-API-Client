@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/database/entities/search_history_entity.dart';
+import '../../repositories/domain/github_repo.dart';
 import 'search_controller.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
@@ -98,7 +100,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     );
   }
 
-  Widget _buildRecentSearches(AsyncValue recentSearchesAsync) {
+  Widget _buildRecentSearches(AsyncValue<List<SearchHistoryEntity>> recentSearchesAsync) {
     return recentSearchesAsync.when(
       data: (searches) {
         if (searches.isEmpty) {
@@ -129,9 +131,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   final search = searches[index];
                   return ListTile(
                     leading: const Icon(Icons.history),
-                    title: Text(search.query ?? ''),
+                    title: Text(search.query),
                     onTap: () {
-                      _searchController.text = search.query ?? '';
+                      _searchController.text = search.query;
                       setState(() {
                         // Reset language filter on history tap
                         _selectedLanguage = null; 
@@ -150,7 +152,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     );
   }
 
-  Widget _buildSearchResults(AsyncValue searchResultsAsync) {
+  Widget _buildSearchResults(AsyncValue<List<GithubRepo>> searchResultsAsync) {
     return searchResultsAsync.when(
       data: (results) {
         if (results.isEmpty) {

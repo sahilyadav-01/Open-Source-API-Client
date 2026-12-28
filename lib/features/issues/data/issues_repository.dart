@@ -22,9 +22,12 @@ class IssuesRepository {
       },
     );
 
-    if (response is List) {
+    if (response is List<dynamic>) {
       // Filter out pull requests (they have a 'pull_request' key)
-      final issuesList = response.where((item) => item['pull_request'] == null).toList();
+      final issuesList = response
+          .whereType<Map<String, dynamic>>()
+          .where((item) => item['pull_request'] == null)
+          .toList();
       return issuesList.map((json) => IssueModel.fromJson(json)).toList();
     }
     return [];

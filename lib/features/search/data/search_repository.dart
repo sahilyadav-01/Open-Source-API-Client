@@ -25,9 +25,12 @@ class SearchRepository {
       },
     );
 
-    if (response != null && response['items'] != null) {
-      final items = response['items'] as List;
-      return items.map((json) => GithubRepo.fromJson(json)).toList();
+    if (response is Map<String, dynamic> && response['items'] is List<dynamic>) {
+      final items = response['items'] as List<dynamic>;
+      return items
+          .whereType<Map<String, dynamic>>()
+          .map((json) => GithubRepo.fromJson(json))
+          .toList();
     }
     return [];
   }

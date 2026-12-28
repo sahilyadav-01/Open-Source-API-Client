@@ -68,7 +68,7 @@ class SearchQueryController extends _$SearchQueryController {
         
         // Save to recent searches
         await repository.saveSearchQuery(query);
-        ref.read(recentSearchesControllerProvider.notifier).refreshSearches();
+        unawaited(ref.read(recentSearchesControllerProvider.notifier).refreshSearches());
 
         state = AsyncValue.data(results);
       } catch (e, st) {

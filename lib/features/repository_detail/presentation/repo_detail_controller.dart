@@ -28,6 +28,6 @@ class RepoStarController extends _$RepoStarController {
     await offlineSync.enqueueAction('STAR_REPO', {'owner': owner, 'repo': repoName});
     
     // Attempt immediate sync
-    offlineSync.processQueue();
+    await offlineSync.processQueue();
   }
 }
