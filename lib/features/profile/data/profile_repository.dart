@@ -17,7 +17,7 @@ class ProfileRepository {
     // Watch local database changes
     return _isar.githubUserEntitys
         .filter()
-        .loginEqualTo(username)
+        .loginEqualTo(username, caseSensitive: false)
         .watch(fireImmediately: true)
         .map((entities) {
           if (entities.isEmpty) return null;
@@ -46,7 +46,7 @@ class ProfileRepository {
   Future<void> syncUser(String username) async {
     try {
       final response = await _apiClient.get('/users/$username');
-      if (response != null) {
+      if (response is Map<String, dynamic>) {
         final githubUser = GithubUser.fromJson(response);
 
         final entity = GithubUserEntity()

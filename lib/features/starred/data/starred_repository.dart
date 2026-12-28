@@ -59,9 +59,11 @@ class StarredRepository {
         queryParameters: {'page': page, 'per_page': perPage},
       );
 
-      if (response != null) {
-        final List<dynamic> data = response;
-        final repos = data.map((json) => GithubRepo.fromJson(json)).toList();
+      if (response is List<dynamic>) {
+        final repos = response
+            .whereType<Map<String, dynamic>>()
+            .map((json) => GithubRepo.fromJson(json))
+            .toList();
 
         final entities = repos
             .map(

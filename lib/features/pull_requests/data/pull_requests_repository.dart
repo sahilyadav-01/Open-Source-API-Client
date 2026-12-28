@@ -20,8 +20,11 @@ class PullRequestsRepository {
       },
     );
 
-    if (response is List) {
-      return response.map((json) => PullRequestModel.fromJson(json)).toList();
+    if (response is List<dynamic>) {
+      return response
+          .whereType<Map<String, dynamic>>()
+          .map((json) => PullRequestModel.fromJson(json))
+          .toList();
     }
     return [];
   }

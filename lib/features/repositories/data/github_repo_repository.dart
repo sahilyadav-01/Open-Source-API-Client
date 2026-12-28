@@ -59,9 +59,11 @@ class GithubRepoRepository {
         queryParameters: {'page': page, 'per_page': perPage},
       );
 
-      if (response != null) {
-        final List<dynamic> data = response;
-        final repos = data.map((json) => GithubRepo.fromJson(json)).toList();
+      if (response is List<dynamic>) {
+        final repos = response
+            .whereType<Map<String, dynamic>>()
+            .map((json) => GithubRepo.fromJson(json))
+            .toList();
 
         final entities = repos
             .map(
@@ -85,8 +87,12 @@ class GithubRepoRepository {
             .toList();
 
         await _isar.writeTxn(() async {
-          // If page == 1, we might want to clear old repos or just use putAll to upsert.
-          // Isar putAll with @Index(unique: true, replace: true) will upsert based on githubId.
+          if (page == 1) {
+            await _isar.githubRepoEntitys
+                .filter()
+                .ownerLoginEqualTo(username, caseSensitive: false)
+                .deleteAll();
+          }
           await _isar.githubRepoEntitys.putAll(entities);
         });
       }
