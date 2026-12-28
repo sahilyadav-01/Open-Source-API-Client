@@ -28,6 +28,8 @@ GoRouter appRouter(AppRouterRef ref) {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/profile',
     redirect: (context, state) {
+      if (authState.isLoading) return null;
+
       final username = authState.valueOrNull;
       final isAuth = username != null;
       final isLoggingIn = state.uri.toString() == '/login';
@@ -50,14 +52,14 @@ GoRouter appRouter(AppRouterRef ref) {
           GoRoute(
             path: '/profile',
             builder: (context, state) {
-              final username = ref.read(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
+              final username = ref.read(authControllerProvider).valueOrNull ?? '';
               return ProfileScreen(username: username);
             },
           ),
           GoRoute(
             path: '/repos',
             builder: (context, state) {
-              final username = ref.read(authControllerProvider).valueOrNull ?? 'sahilyadav-01';
+              final username = ref.read(authControllerProvider).valueOrNull ?? '';
               return ReposScreen(username: username);
             },
           ),

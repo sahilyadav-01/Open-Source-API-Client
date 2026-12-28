@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:isar_community/isar.dart';
 
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../logger/app_logger.dart';
 import '../network/auth_interceptor.dart';
 import '../network/connectivity_interceptor.dart';
 import '../network/rate_limit_interceptor.dart';
@@ -41,20 +43,15 @@ ApiClient apiClient(ApiClientRef ref) {
     RateLimitInterceptor(),
     RetryInterceptor(
       dio: dio,
-      logPrint: print,
+      logPrint: (message) => AppLogger.debug(message, tag: 'Retry'),
       retries: 3,
       retryDelays: const [
         Duration(seconds: 1),
         Duration(seconds: 2),
         Duration(seconds: 3),
       ],
-      retryEvaluator: DefaultRetryEvaluator({
-        ...defaultRetryableStatuses,
-        403,
-        429,
-      }).evaluate,
     ),
-    LogInterceptor(responseBody: true, requestBody: true),
+    if (kDebugMode) LogInterceptor(responseBody: true, requestBody: true),
   ]);
 
   return DioApiClient(dio);

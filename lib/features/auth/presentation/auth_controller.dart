@@ -24,7 +24,7 @@ class AuthController extends _$AuthController {
     final isAuthenticated = await repository.isAuthenticated();
     if (isAuthenticated) {
       final username = await repository.getAuthenticatedUsername();
-      state = AsyncValue.data(username ?? 'sahilyadav-01'); // fallback if missing
+      state = AsyncValue.data(username);
     } else {
       state = const AsyncValue.data(null);
     }
@@ -37,7 +37,7 @@ class AuthController extends _$AuthController {
     
     if (isValid) {
       final username = await repository.getAuthenticatedUsername();
-      state = AsyncValue.data(username ?? 'sahilyadav-01');
+      state = AsyncValue.data(username);
     } else {
       state = AsyncValue.error('Invalid token. Please check your credentials and try again.', StackTrace.current);
     }
@@ -47,6 +47,7 @@ class AuthController extends _$AuthController {
     state = const AsyncValue.loading();
     final repository = ref.read(authRepositoryProvider);
     await repository.deleteToken();
+    await repository.deleteUsername();
     state = const AsyncValue.data(null);
   }
 }

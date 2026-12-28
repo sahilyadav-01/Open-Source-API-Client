@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import '../exceptions/app_exceptions.dart';
+import '../logger/app_logger.dart';
 
 class RateLimitInterceptor extends Interceptor {
   @override
@@ -9,7 +10,8 @@ class RateLimitInterceptor extends Interceptor {
     if (remaining != null) {
       final remainingCount = int.tryParse(remaining) ?? -1;
       if (remainingCount == 0) {
-        throw RateLimitException('Rate limit exceeded from header.');
+        // Don't fail an otherwise valid response; just warn that quota is exhausted.
+        AppLogger.info('GitHub API rate limit exhausted (0 remaining).', tag: 'RateLimit');
       }
     }
 
@@ -21,7 +23,13 @@ class RateLimitInterceptor extends Interceptor {
     if (err.response?.statusCode == 403) {
       final remaining = err.response?.headers.value('x-ratelimit-remaining');
       if (remaining == '0') {
-        throw RateLimitException('Rate limit exceeded with 403 status.');
+        return handler.reject(
+          DioException(
+            requestOptions: err.requestOptions,
+            response: err.response,
+            error: RateLimitException('Rate limit exceeded with 403 status.'),
+          ),
+        );
       }
     }
     return handler.next(err);

@@ -13,12 +13,12 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    // Try to get token from dotenv (for local development/testing)
-    String? token = dotenv.env['GITHUB_TOKEN'];
+    // Prefer the token stored by user login in secure storage
+    String? token = await _secureStorage.read(key: 'github_token');
 
     if (token == null || token.isEmpty) {
-      // Fallback to secure storage (for production logins)
-      token = await _secureStorage.read(key: 'github_token') ?? '';
+      // Fallback to dotenv (for local development/testing)
+      token = dotenv.env['GITHUB_TOKEN'] ?? '';
     }
 
     if (token.isNotEmpty) {
@@ -31,7 +31,13 @@ class AuthInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     if (err.response?.statusCode == 401) {
-      throw UnauthorizedException('Unauthorized access. Token may be invalid or expired.');
+      return handler.reject(
+        DioException(
+          requestOptions: err.requestOptions,
+          response: err.response,
+          error: UnauthorizedException('Unauthorized access. Token may be invalid or expired.'),
+        ),
+      );
     }
     return handler.next(err);
   }

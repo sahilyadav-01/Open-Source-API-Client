@@ -24,6 +24,10 @@ class AuthRepository {
     await _secureStorage.delete(key: _tokenKey);
   }
 
+  Future<void> deleteUsername() async {
+    await _secureStorage.delete(key: 'github_username');
+  }
+
   Future<bool> isAuthenticated() async {
     final token = await getToken();
     return token != null && token.isNotEmpty;
