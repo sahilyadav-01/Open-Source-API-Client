@@ -165,7 +165,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             return ListTile(
               leading: const Icon(Icons.source),
               title: Text(repo.name),
-              subtitle: Text(repo.owner?.login ?? ''),
+              subtitle: Text(repo.owner.login),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
