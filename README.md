@@ -153,3 +153,35 @@ A GitHub Actions verification workflow is configured at [.github/workflows/verif
 - Format check (`flutter format --set-exit-if-changed .`)
 - Static analysis (`flutter analyze`)
 - Unit tests with coverage (`flutter test --coverage`)
+
+---
+
+## 🧰 Tech Stack
+
+| Category | Packages |
+| --- | --- |
+| State & DI | `flutter_riverpod`, `riverpod_annotation`, `riverpod_generator` |
+| Routing | `go_router` |
+| Networking | `dio`, `dio_smart_retry`, `connectivity_plus` |
+| Local Storage & Security | `isar_community`, `flutter_secure_storage`, `flutter_dotenv` |
+| Models & Codegen | `freezed`, `json_serializable`, `build_runner` |
+| UI & UX | `google_fonts`, `lucide_icons`, `flutter_animate`, `flutter_markdown`, `shimmer` |
+| Testing | `flutter_test`, `mocktail` |
+
+---
+
+## 🛠️ Troubleshooting
+
+- **Windows symlink error during `flutter pub get`:** Enable Developer Mode in Windows settings (`start ms-settings:developers`).
+- **Missing `android/local.properties` / Gradle config errors:** Run `flutter build apk --config-only` to regenerate `android/local.properties`, and ensure Gradle `9.3.1+`, AGP `9.1.1+`, and Java 17 are configured.
+- **Stale generated files:** Re-run `dart run build_runner build --delete-conflicting-outputs`.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on branching, formatting, analysis, and pull requests.
+
+## 📄 License
+
+This project is licensed under the MIT License.
