@@ -2,7 +2,7 @@
 
 [![Verify Action Status](https://github.com/sahilyadav-01/Open-Source-API-Client/actions/workflows/verify.yml/badge.svg)](https://github.com/sahilyadav-01/Open-Source-API-Client/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Flutter](https://img.shields.io/badge/Flutter-v3.10+-02569B.svg?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/Dart-3.11.5+-0175C2.svg?logo=dart&logoColor=white)](https://dart.dev)
 
 A production-grade, enterprise-ready reference GitHub API Client built in Flutter. This workspace implements a feature-first architecture, secure native key management, type-safe compile-time state generation, automatic offline caching databases, and declarative routing with authentication guards.
 
@@ -19,28 +19,37 @@ flowchart TD
         MS["MainScaffold"]
         PS["ProfileScreen"]
         RS["ReposScreen"]
+        SS["SearchScreen"]
+        STS["StarredScreen"]
         RDS["RepoDetailScreen"]
     end
 
-    subgraph State ["State Management (Riverpod Providers)"]
-        AP["Auth Controller (Notifier)"]
-        CP["Feature Controllers (Notifier)"]
+    subgraph State ["State Management (Riverpod Notifiers)"]
+        AP["AuthController"]
+        CP["Feature Controllers"]
     end
 
     subgraph Service ["Infrastructure Services"]
-        SS["SecureStorageService"]
-        DB["DatabaseService (Isar DB)"]
-        API["ApiService (Dio Engine)"]
+        FSS["FlutterSecureStorage"]
+        DB["IsarDatabase"]
+        API["DioApiClient"]
     end
 
+    MS -->|hosts| PS
+    MS -->|hosts| RS
+    MS -->|hosts| SS
+    MS -->|hosts| STS
     MS -->|watches| AP
     PS -->|watches| CP
     RS -->|watches| CP
-    LS -->|submits credentials| AP
-    AP -->|reads/writes credentials| SS
+    SS -->|watches| CP
+    STS -->|watches| CP
+    RDS -->|watches| CP
+    LS -->|submits token| AP
+    AP -->|reads/writes token| FSS
     CP -->|queries/saves cache| DB
     CP -->|triggers requests| API
-    API -->|injects token interceptor| SS
+    API -->|injects token interceptor| FSS
     API -->|makes network call| External[("GitHub REST API")]
 ```
 
@@ -49,7 +58,7 @@ flowchart TD
 ## ✨ Key Features
 
 - **🔑 Secure Credentials Vault:** Wraps native credentials using `flutter_secure_storage`. Android payloads are encrypted via AES inside Android Keystore wrappers, and iOS tokens are stored in the Keychain using security bindings.
-- **🎨 Premium Modern UI:** Completely overhauled GitHub-inspired Dark Mode aesthetic featuring crisp typography (Google Fonts - Inter), clean modern icons (`lucide_icons`), glassmorphic login interfaces, and structured stat cards.
+- **🎨 Modern Nord UI:** Nord-inspired dark theme (`#2E3440` / `#3B4252` / `#88C0D0`) alongside a Material 3 light theme, featuring Google Fonts (`Inter`), `lucide_icons`, a glassmorphic login screen, and structured stat cards.
 - **🗄️ Offline DB Caching:** Incorporates `isar_community` local NoSQL database to persist history log records. Queries, modifications, and deletions are handled through ACID-compliant transactions.
 - **🛣️ Declarative Routing:** Configured with `go_router` supporting deep-linking. An automated routing guard watches authentication status from Riverpod and redirects unauthenticated users to `/login`.
 - **📦 Code-Generated State Safety:** State containers are powered by `flutter_riverpod` with compile-time code-generators (`riverpod_generator`), ensuring type safety and structural reliability.
@@ -62,13 +71,21 @@ flowchart TD
 
 ```text
 lib/
-├── core/           # Core infrastructure (api, database, router, etc.)
-├── features/       # Feature-driven modules (auth, profile, repositories, etc.)
-│   ├── auth/       # Authentication screens and logic
-│   ├── profile/    # GitHub Profile screens and logic
-│   └── repositories/# Repository listing and details
-├── l10n/           # Localization support
-└── main.dart       # Application entry point
+├── core/              # Core infrastructure (api, cache, config, database, network, providers, router, services, theme, widgets)
+├── features/          # Feature-driven modules
+│   ├── auth/              # Login, token validation, and session state
+│   ├── followers/         # Followers list with offline caching and pagination
+│   ├── following/         # Following list with offline caching and pagination
+│   ├── issues/            # Repository issues tab
+│   ├── profile/           # GitHub profile screen and sync
+│   ├── pull_requests/     # Repository pull requests tab
+│   ├── repositories/      # User repositories list with pagination
+│   ├── repository_detail/ # Repository detail screen (README, issues, PRs, star queue)
+│   ├── search/            # Repository search with language filters and history
+│   ├── settings/          # Theme toggle, cache clearing, and logout
+│   └── starred/           # Starred repositories list with pagination
+├── l10n/              # Localization support
+└── main.dart          # Application entry point
 ```
 
 ---
@@ -77,7 +94,7 @@ lib/
 
 ### Prerequisites
 
-Ensure you have the Flutter SDK (v3.10+) and Android SDK setup correctly.
+Ensure you have the Flutter SDK (Dart `^3.11.5`), Android SDK (Gradle `9.3.1+`, AGP `9.1.1+`, Java 17) set up correctly.
 
 ### 1. Clone the repository
 ```bash
@@ -85,18 +102,25 @@ git clone https://github.com/sahilyadav-01/Open-Source-API-Client.git
 cd Open-Source-API-Client
 ```
 
-### 2. Install dependencies
+### 2. Create `.env`
+`main.dart` loads `.env` via `flutter_dotenv`. Create a `.env` file in the project root before running:
+```env
+GITHUB_TOKEN=
+```
+*(Leave empty to sign in via the login screen; tokens entered in the app are stored in `FlutterSecureStorage`.)*
+
+### 3. Install dependencies
 ```bash
 flutter pub get
 ```
 
-### 3. Run code generators
+### 4. Run code generators
 Generate the model parsing, Isar schemas, and Riverpod providers:
 ```bash
-flutter pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 ```
 
-### 4. Run the application
+### 5. Run the application
 Run on the connected emulator or desktop environment:
 ```bash
 flutter run
@@ -122,9 +146,10 @@ flutter analyze
 
 ## 🤖 CI/CD Workflow
 
-A GitHub Actions verification workflow is configured at [.github/workflows/verify.yml](file:///.github/workflows/verify.yml). It triggers on every push/pull request to main and runs:
-- Setup Flutter SDK environment
-- Fetch dependencies
-- Code compile generation via `build_runner`
-- Check linter static analysis
-- Run all unit tests with test coverage reporting
+A GitHub Actions verification workflow is configured at [.github/workflows/verify.yml](.github/workflows/verify.yml). It triggers on every push/pull request to `main` or `develop` and runs:
+- Setup Java 17 and Flutter SDK environment
+- Fetch dependencies (`flutter pub get`)
+- Code generation via `build_runner`
+- Format check (`flutter format --set-exit-if-changed .`)
+- Static analysis (`flutter analyze`)
+- Unit tests with coverage (`flutter test --coverage`)
