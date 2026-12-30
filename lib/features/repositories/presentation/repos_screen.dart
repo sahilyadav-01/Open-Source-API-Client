@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/utils/language_colors.dart';
+import '../../../core/widgets/error_view.dart';
 import 'repos_controller.dart';
 
 class ReposScreen extends ConsumerStatefulWidget {
@@ -57,7 +58,20 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
       body: reposAsync.when(
         data: (repos) {
           if (repos.isEmpty) {
-            return const Center(child: Text('No repositories found.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    LucideIcons.folder,
+                    size: 48,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(height: 12),
+                  Text('No repositories found.', style: Theme.of(context).textTheme.bodyLarge),
+                ],
+              ),
+            );
           }
           return RefreshIndicator(
             onRefresh: () async {
@@ -74,7 +88,7 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
                 return Card(
                   margin: EdgeInsets.zero,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                     onTap: () {
                       context.push('/repo_detail', extra: {
                         'owner': repo.owner.login,
@@ -156,7 +170,10 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Error: $err')),
+        error: (err, stack) => ErrorView(
+          message: 'Error loading repositories: $err',
+          onRetry: () => ref.read(reposControllerProvider(widget.username).notifier).refresh(),
+        ),
       ),
     );
   }

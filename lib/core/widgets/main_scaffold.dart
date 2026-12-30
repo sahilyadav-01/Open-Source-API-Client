@@ -21,6 +21,7 @@ class MainScaffold extends StatelessWidget {
           ),
         ),
         child: BottomNavigationBar(
+          elevation: 0,
           currentIndex: _calculateSelectedIndex(context),
           onTap: (int index) => _onItemTapped(index, context),
           type: BottomNavigationBarType.fixed,
