@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'followers_controller.dart';
 
 class FollowersScreen extends ConsumerStatefulWidget {
@@ -43,13 +44,24 @@ class _FollowersScreenState extends ConsumerState<FollowersScreen> {
   @override
   Widget build(BuildContext context) {
     final followersAsync = ref.watch(followersControllerProvider);
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Followers')),
       body: followersAsync.when(
         data: (followers) {
           if (followers.isEmpty) {
-            return const Center(child: Text('No followers found.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(LucideIcons.users, size: 48, color: colorScheme.onSurfaceVariant),
+                  const SizedBox(height: 12),
+                  Text('No followers found.', style: textTheme.bodyLarge),
+                ],
+              ),
+            );
           }
           return RefreshIndicator(
             onRefresh: () async {
@@ -58,15 +70,31 @@ class _FollowersScreenState extends ConsumerState<FollowersScreen> {
             },
             child: ListView.separated(
               controller: _scrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
               itemCount: followers.length,
-              separatorBuilder: (context, index) => const Divider(),
+              separatorBuilder: (context, index) => const SizedBox(height: 10),
               itemBuilder: (context, index) {
                 final user = followers[index];
-                return ListTile(
-                  leading: CircleAvatar(
-                    backgroundImage: NetworkImage(user.avatarUrl),
+                return Card(
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    leading: Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: colorScheme.outline, width: 1.5),
+                      ),
+                      child: CircleAvatar(
+                        radius: 22,
+                        backgroundImage: NetworkImage(user.avatarUrl),
+                        backgroundColor: colorScheme.surface,
+                      ),
+                    ),
+                    title: Text(
+                      user.login,
+                      style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                    ),
                   ),
-                  title: Text(user.login, style: const TextStyle(fontWeight: FontWeight.bold)),
                 );
               },
             ),

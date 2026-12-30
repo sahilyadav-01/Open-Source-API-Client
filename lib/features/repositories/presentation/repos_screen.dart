@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
+import '../../../core/utils/language_colors.dart';
 import 'repos_controller.dart';
 
 class ReposScreen extends ConsumerStatefulWidget {
@@ -116,7 +117,7 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
                           Row(
                             children: [
                               if (repo.language != null) ...[
-                                Icon(Icons.circle, size: 10, color: _getLanguageColor(repo.language)),
+                                Icon(Icons.circle, size: 10, color: getLanguageColor(repo.language)),
                                 const SizedBox(width: 6),
                                 Text(
                                   repo.language!,
@@ -158,29 +159,6 @@ class _ReposScreenState extends ConsumerState<ReposScreen> {
         error: (err, stack) => Center(child: Text('Error: $err')),
       ),
     );
-  }
-
-  Color _getLanguageColor(String? language) {
-    switch (language?.toLowerCase()) {
-      case 'dart':
-        return Colors.teal;
-      case 'java':
-        return Colors.brown;
-      case 'python':
-        return Colors.blue;
-      case 'javascript':
-        return Colors.yellow;
-      case 'typescript':
-        return Colors.blueAccent;
-      case 'html':
-        return Colors.orange;
-      case 'css':
-        return Colors.indigo;
-      case 'c++':
-        return Colors.pink;
-      default:
-        return Colors.grey;
-    }
   }
 }
 
