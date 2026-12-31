@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import 'followers_controller.dart';
 
 class FollowersScreen extends ConsumerStatefulWidget {
@@ -52,15 +53,10 @@ class _FollowersScreenState extends ConsumerState<FollowersScreen> {
       body: followersAsync.when(
         data: (followers) {
           if (followers.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(LucideIcons.users, size: 48, color: colorScheme.onSurfaceVariant),
-                  const SizedBox(height: 12),
-                  Text('No followers found.', style: textTheme.bodyLarge),
-                ],
-              ),
+            return const EmptyStateView(
+              icon: LucideIcons.users,
+              title: 'No followers found',
+              subtitle: 'Pull down to refresh.',
             );
           }
           return RefreshIndicator(

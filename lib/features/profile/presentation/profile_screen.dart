@@ -26,57 +26,77 @@ class ProfileScreen extends ConsumerWidget {
           return RefreshIndicator(
             onRefresh: () => ref.read(profileControllerProvider(username).notifier).refresh(),
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
+              padding: const EdgeInsets.all(16.0),
               children: [
-                Row(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Theme.of(context).colorScheme.outline,
-                          width: 2,
-                        ),
-                      ),
-                      child: CircleAvatar(
-                        radius: 44,
-                        backgroundImage: NetworkImage(user.avatarUrl),
-                        backgroundColor: Theme.of(context).colorScheme.surface,
-                      ),
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Theme.of(context).colorScheme.primary.withValues(alpha: 0.16),
+                        Theme.of(context).colorScheme.surface,
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    const SizedBox(width: 20),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Theme.of(context).colorScheme.outline),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Text(
-                            user.name ?? user.login,
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                          if (user.name != null) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              user.login,
-                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                  ),
+                          Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.6),
+                                width: 2.5,
+                              ),
                             ),
-                          ],
+                            child: CircleAvatar(
+                              radius: 40,
+                              backgroundImage: NetworkImage(user.avatarUrl),
+                              backgroundColor: Theme.of(context).colorScheme.surface,
+                            ),
+                          ),
+                          const SizedBox(width: 18),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  user.name ?? user.login,
+                                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                                if (user.name != null) ...[
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    '@${user.login}',
+                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                        ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-                if (user.bio != null) ...[
-                  const SizedBox(height: 20),
-                  Text(
-                    user.bio!,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.4),
+                      if (user.bio != null && user.bio!.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        Text(
+                          user.bio!,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.45),
+                        ),
+                      ],
+                    ],
                   ),
-                ],
-                const SizedBox(height: 24),
+                ),
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
@@ -171,14 +191,21 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   Widget _buildInfoTile(BuildContext context, IconData icon, String text) {
+    final colorScheme = Theme.of(context).colorScheme;
     return ListTile(
-      leading: Icon(icon, color: Theme.of(context).colorScheme.onSurfaceVariant, size: 20),
+      leading: Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: colorScheme.primary.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: colorScheme.primary, size: 16),
+      ),
       title: Text(
         text,
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       dense: true,
-      visualDensity: VisualDensity.compact,
     );
   }
 }

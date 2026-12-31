@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import 'repo_detail_controller.dart';
 import '../../issues/presentation/widgets/issues_tab.dart';
@@ -66,15 +67,10 @@ class RepoDetailScreen extends ConsumerWidget {
             readmeAsync.when(
               data: (readmeContent) {
                 if (readmeContent == null || readmeContent.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(LucideIcons.fileText, size: 48, color: colorScheme.onSurfaceVariant),
-                        const SizedBox(height: 12),
-                        Text('No README.md found.', style: textTheme.bodyLarge),
-                      ],
-                    ),
+                  return const EmptyStateView(
+                    icon: LucideIcons.fileText,
+                    title: 'No README.md found',
+                    subtitle: 'This repository does not include a README.',
                   );
                 }
                 return Markdown(

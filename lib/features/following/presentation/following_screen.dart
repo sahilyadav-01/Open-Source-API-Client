@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import 'following_controller.dart';
 
 class FollowingScreen extends ConsumerStatefulWidget {
@@ -52,15 +53,10 @@ class _FollowingScreenState extends ConsumerState<FollowingScreen> {
       body: followingAsync.when(
         data: (following) {
           if (following.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(LucideIcons.userCheck, size: 48, color: colorScheme.onSurfaceVariant),
-                  const SizedBox(height: 12),
-                  Text('Not following anyone.', style: textTheme.bodyLarge),
-                ],
-              ),
+            return const EmptyStateView(
+              icon: LucideIcons.userCheck,
+              title: 'Not following anyone',
+              subtitle: 'Pull down to refresh.',
             );
           }
           return RefreshIndicator(

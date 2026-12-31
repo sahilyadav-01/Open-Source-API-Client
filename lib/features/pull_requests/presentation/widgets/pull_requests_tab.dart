@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../pull_requests_controller.dart';
 
@@ -25,15 +26,10 @@ class PullRequestsTab extends ConsumerWidget {
     return prsState.when(
       data: (prs) {
         if (prs.isEmpty) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(LucideIcons.gitPullRequest, size: 48, color: colorScheme.onSurfaceVariant),
-                const SizedBox(height: 12),
-                Text('No open pull requests found.', style: textTheme.bodyLarge),
-              ],
-            ),
+          return const EmptyStateView(
+            icon: LucideIcons.gitPullRequest,
+            title: 'No open pull requests',
+            subtitle: 'Check back later or pull down to refresh.',
           );
         }
         return RefreshIndicator(

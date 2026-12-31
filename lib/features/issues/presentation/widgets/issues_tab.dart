@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../issues_controller.dart';
 
@@ -25,15 +26,10 @@ class IssuesTab extends ConsumerWidget {
     return issuesState.when(
       data: (issues) {
         if (issues.isEmpty) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(LucideIcons.circleDot, size: 48, color: colorScheme.onSurfaceVariant),
-                const SizedBox(height: 12),
-                Text('No open issues found.', style: textTheme.bodyLarge),
-              ],
-            ),
+          return const EmptyStateView(
+            icon: LucideIcons.circleDot,
+            title: 'No open issues',
+            subtitle: 'Everything looks quiet in this repository.',
           );
         }
         return RefreshIndicator(
