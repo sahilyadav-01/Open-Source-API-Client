@@ -58,7 +58,7 @@ flowchart TD
 ## ✨ Key Features
 
 - **🔑 Secure Credentials Vault:** Wraps native credentials using `flutter_secure_storage`. Android payloads are encrypted via AES inside Android Keystore wrappers, and iOS tokens are stored in the Keychain using security bindings.
-- **🎨 Modern Nord UI:** Nord-inspired dark theme (`#2E3440` / `#3B4252` / `#88C0D0`) alongside a Material 3 light theme, featuring Google Fonts (`Inter`), `lucide_icons`, a glassmorphic login screen, and structured stat cards.
+- **🎨 Modern Nord UI:** Consistent Nord-inspired dark theme (`#2E3440` / `#3B4252` / `#88C0D0`) alongside a Material 3 light theme, featuring Google Fonts (`Inter`), `lucide_icons`, a glassmorphic login screen, Nord `Card` layouts across all screens, shared language badge colors (`language_colors.dart`), a 5-tab bottom navigation bar (`Profile`, `Repositories`, `Search`, `Starred`, `Settings`), styled Markdown READMEs, and unified `ErrorView` retry states.
 - **🗄️ Offline DB Caching:** Incorporates `isar_community` local NoSQL database to persist history log records. Queries, modifications, and deletions are handled through ACID-compliant transactions.
 - **🛣️ Declarative Routing:** Configured with `go_router` supporting deep-linking. An automated routing guard watches authentication status from Riverpod and redirects unauthenticated users to `/login`.
 - **📦 Code-Generated State Safety:** State containers are powered by `flutter_riverpod` with compile-time code-generators (`riverpod_generator`), ensuring type safety and structural reliability.
@@ -71,7 +71,7 @@ flowchart TD
 
 ```text
 lib/
-├── core/              # Core infrastructure (api, cache, config, database, network, providers, router, services, theme, widgets)
+├── core/              # Core infrastructure (api, cache, config, database, network, providers, router, services, theme, utils, widgets)
 ├── features/          # Feature-driven modules
 │   ├── auth/              # Login, token validation, and session state
 │   ├── followers/         # Followers list with offline caching and pagination
