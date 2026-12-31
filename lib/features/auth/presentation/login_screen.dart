@@ -77,7 +77,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 height: 250,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFB48EAD).withValues(alpha: 0.15),
+                  color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.18),
                 ),
               ).animate(onPlay: (controller) => controller.repeat(reverse: true))
                .scaleXY(begin: 1.2, end: 0.8, duration: 5.seconds, curve: Curves.easeInOut),
@@ -121,10 +121,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(32.0),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.5),
+                          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.7),
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.08),
+                            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.6),
                             width: 1,
                           ),
                         ),
@@ -132,24 +132,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           children: [
                             TextField(
                               controller: _tokenController,
-                              decoration: InputDecoration(
+                              decoration: const InputDecoration(
                                 labelText: 'Personal Access Token',
-                                prefixIcon: const Icon(LucideIcons.key),
-                                fillColor: Colors.black.withValues(alpha: 0.2),
+                                prefixIcon: Icon(LucideIcons.key),
                               ),
                               obscureText: true,
                               enabled: !isLoading,
                             ),
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 20),
                             FilledButton(
                               onPressed: isLoading ? null : _login,
                               child: isLoading
-                                  ? const SizedBox(
+                                  ? SizedBox(
                                       height: 20,
                                       width: 20,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Colors.white,
+                                        color: Theme.of(context).colorScheme.onPrimary,
                                       ),
                                     )
                                   : const Text('Sign in'),
