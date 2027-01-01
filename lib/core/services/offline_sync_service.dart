@@ -23,28 +23,42 @@ class OfflineSyncService {
 
   Future<void> processQueue() async {
     final pendingActions = await _isar.queuedActionEntitys.where().sortByTimestamp().findAll();
-    
+
     for (final action in pendingActions) {
       bool success = false;
+      bool dropCorruptAction = false;
       try {
-        final payload = jsonDecode(action.payload) as Map<String, dynamic>;
-        if (action.actionType == 'STAR_REPO') {
-          final owner = payload['owner'];
-          final repo = payload['repo'];
-          await _apiClient.put('/user/starred/$owner/$repo');
-          success = true;
-        } else if (action.actionType == 'UNSTAR_REPO') {
-          final owner = payload['owner'];
-          final repo = payload['repo'];
-          await _apiClient.delete('/user/starred/$owner/$repo');
-          success = true;
+        final decoded = jsonDecode(action.payload);
+        if (decoded is! Map<String, dynamic>) {
+          dropCorruptAction = true;
+        } else if (action.actionType == 'STAR_REPO' || action.actionType == 'UNSTAR_REPO') {
+          final owner = decoded['owner'];
+          final repo = decoded['repo'];
+          if (owner is! String || owner.isEmpty || repo is! String || repo.isEmpty) {
+            dropCorruptAction = true;
+          } else {
+            final encodedOwner = Uri.encodeComponent(owner);
+            final encodedRepo = Uri.encodeComponent(repo);
+            final path = '/user/starred/$encodedOwner/$encodedRepo';
+            if (action.actionType == 'STAR_REPO') {
+              await _apiClient.put(path);
+            } else {
+              await _apiClient.delete(path);
+            }
+            success = true;
+          }
+        } else {
+          dropCorruptAction = true;
         }
+      } on FormatException catch (e) {
+        AppLogger.error('OfflineSyncService: Dropping malformed action ${action.id} - $e');
+        dropCorruptAction = true;
       } catch (e) {
         AppLogger.error('OfflineSyncService: Error processing action ${action.id} - $e');
         break; // Stop processing further actions if network fails
       }
 
-      if (success) {
+      if (success || dropCorruptAction) {
         await _isar.writeTxn(() async {
           await _isar.queuedActionEntitys.delete(action.id);
         });

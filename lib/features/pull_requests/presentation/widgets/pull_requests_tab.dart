@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/utils/safe_url_launcher.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../pull_requests_controller.dart';
@@ -44,12 +44,7 @@ class PullRequestsTab extends ConsumerWidget {
                 margin: EdgeInsets.zero,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () async {
-                    final url = Uri.parse(pr.htmlUrl);
-                    if (await canLaunchUrl(url)) {
-                      await launchUrl(url);
-                    }
-                  },
+                  onTap: () => launchSafeExternalUrl(pr.htmlUrl),
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Column(

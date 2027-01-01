@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
@@ -11,6 +12,7 @@ import '../../features/followers/presentation/followers_screen.dart';
 import '../../features/following/presentation/following_screen.dart';
 import '../../features/starred/presentation/starred_screen.dart';
 import '../../features/search/presentation/search_screen.dart';
+import '../widgets/empty_state_view.dart';
 import '../widgets/main_scaffold.dart';
 
 import '../../features/auth/presentation/auth_controller.dart';
@@ -89,8 +91,18 @@ GoRouter appRouter(AppRouterRef ref) {
         path: '/repo_detail',
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          final owner = extra['owner'] as String? ?? '';
-          final repoName = extra['repoName'] as String? ?? '';
+          final owner = (extra['owner'] as String? ?? '').trim();
+          final repoName = (extra['repoName'] as String? ?? '').trim();
+          if (owner.isEmpty || repoName.isEmpty) {
+            return Scaffold(
+              appBar: AppBar(title: const Text('Repository')),
+              body: const EmptyStateView(
+                icon: LucideIcons.alertCircle,
+                title: 'Repository not specified',
+                subtitle: 'Select a repository from your list or search results.',
+              ),
+            );
+          }
           return RepoDetailScreen(owner: owner, repoName: repoName);
         },
       ),

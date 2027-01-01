@@ -34,20 +34,29 @@ class AuthRepository {
   }
 
   Future<bool> validateToken(String token) async {
+    final trimmedToken = token.trim();
+    if (trimmedToken.isEmpty) {
+      await deleteToken();
+      await deleteUsername();
+      return false;
+    }
+
     // Check if the token is valid by making a request to the user endpoint
     try {
       // Temporarily write the token to storage so the interceptor can use it
-      // if it's not the one in .env
-      await saveToken(token);
+      await saveToken(trimmedToken);
       final response = await _apiClient.get('/user');
       if (response is Map<String, dynamic> && response['login'] is String) {
         await _secureStorage.write(key: 'github_username', value: response['login'] as String);
         return true;
       }
+      // Clean up the temporarily saved token when response is malformed/missing login
+      await deleteToken();
+      await deleteUsername();
       return false;
     } catch (e) {
       await deleteToken();
-      await _secureStorage.delete(key: 'github_username');
+      await deleteUsername();
       return false;
     }
   }

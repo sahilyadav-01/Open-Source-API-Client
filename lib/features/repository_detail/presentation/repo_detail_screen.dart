@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import '../../../core/utils/safe_url_launcher.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import 'repo_detail_controller.dart';
@@ -42,12 +42,9 @@ class RepoDetailScreen extends ConsumerWidget {
             IconButton(
               icon: const Icon(LucideIcons.externalLink),
               tooltip: 'Open on GitHub',
-              onPressed: () async {
-                final url = Uri.parse('https://github.com/$owner/$repoName');
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url);
-                }
-              },
+              onPressed: () => launchSafeExternalUrl(
+                'https://github.com/${Uri.encodeComponent(owner)}/${Uri.encodeComponent(repoName)}',
+              ),
             ),
           ],
           bottom: TabBar(
@@ -90,14 +87,7 @@ class RepoDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  onTapLink: (text, href, title) async {
-                    if (href != null) {
-                      final url = Uri.parse(href);
-                      if (await canLaunchUrl(url)) {
-                        await launchUrl(url);
-                      }
-                    }
-                  },
+                  onTapLink: (text, href, title) => launchSafeExternalUrl(href),
                   selectable: true,
                 );
               },

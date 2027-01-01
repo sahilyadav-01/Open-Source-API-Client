@@ -46,39 +46,48 @@ class RecentSearchesController extends _$RecentSearchesController {
 @riverpod
 class SearchQueryController extends _$SearchQueryController {
   Timer? _debounceTimer;
+  int _requestId = 0;
 
   @override
   AsyncValue<List<GithubRepo>> build() {
-    ref.onDispose(() => _debounceTimer?.cancel());
+    ref.onDispose(() {
+      _requestId++;
+      _debounceTimer?.cancel();
+    });
     return const AsyncValue.data([]);
   }
 
   void search(String query) {
     if (query.trim().isEmpty) {
-      state = const AsyncValue.data([]);
+      clearSearch();
       return;
     }
 
     state = const AsyncValue.loading();
+    final currentRequestId = ++_requestId;
 
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 500), () async {
       try {
         final repository = ref.read(searchRepositoryProvider);
         final results = await repository.searchRepositories(query);
-        
+        if (currentRequestId != _requestId) return;
+
         // Save to recent searches
         await repository.saveSearchQuery(query);
         unawaited(ref.read(recentSearchesControllerProvider.notifier).refreshSearches());
 
+        if (currentRequestId != _requestId) return;
         state = AsyncValue.data(results);
       } catch (e, st) {
+        if (currentRequestId != _requestId) return;
         state = AsyncValue.error(e, st);
       }
     });
   }
 
   void clearSearch() {
+    _requestId++;
     _debounceTimer?.cancel();
     state = const AsyncValue.data([]);
   }
