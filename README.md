@@ -170,6 +170,31 @@ A GitHub Actions verification workflow is configured at [.github/workflows/verif
 
 ---
 
+## 🗺️ Screens & Navigation
+
+| Route | Screen | Description |
+| --- | --- | --- |
+| `/login` | `LoginScreen` | Glassmorphic PAT sign-in screen (auth guard redirects here when signed out) |
+| `/profile` | `ProfileScreen` | Hero profile header, bio, Repos/Followers/Following stat cards, and user metadata |
+| `/repos` | `ReposScreen` | Paginated list of user repositories using `RepoCard` with offline Isar caching |
+| `/search` | `SearchScreen` | Debounced repository search with language filter chips and persisted search history |
+| `/starred` | `StarredScreen` | Paginated list of starred repositories with offline Isar caching |
+| `/followers` | `FollowersScreen` | Paginated followers list with bordered avatars and offline caching |
+| `/following` | `FollowingScreen` | Paginated following list with bordered avatars and offline caching |
+| `/repo_detail` | `RepoDetailScreen` | Tabbed view with styled Markdown README, Issues, Pull Requests, and Star action |
+| `/settings` | `SettingsScreen` | Theme toggle, local Isar cache clearing, and logout |
+
+### Shared UI Components (`lib/core/`)
+
+- **`theme/app_theme.dart`:** Nord dark (`nord0`–`nord15`) and matching Material 3 light theme definitions.
+- **`widgets/repo_card.dart`:** Reusable repository card with leading icon badge, language pill, and star/fork badges.
+- **`widgets/empty_state_view.dart`:** Unified empty state with circular icon container, title, and subtitle.
+- **`widgets/error_view.dart`:** Unified error state with retry button (`FilledButton.icon`).
+- **`widgets/shimmer_loading.dart`:** Theme-aware shimmer placeholder widget.
+- **`utils/language_colors.dart`:** Shared Nord-palette mapping for programming language colors.
+
+---
+
 ## 🛠️ Troubleshooting
 
 - **Windows symlink error during `flutter pub get`:** Enable Developer Mode in Windows settings (`start ms-settings:developers`).
